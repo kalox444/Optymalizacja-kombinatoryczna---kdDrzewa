@@ -112,7 +112,7 @@ fn main(){
 
 
 
-    println!("Komendy to FIND, RANEGE, NN");
+    println!("Komendy to FIND, RANGE, NN");
 
 
     // wczytujemy polecenia
@@ -235,6 +235,40 @@ fn main(){
             }
 
             "NN" =>{
+                
+                 let liczba_x = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak X w find"),
+                };
+
+                let x = match liczba_x.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba X w find"),
+
+                };
+
+
+
+
+
+                let liczba_y = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak Y w find"),
+                };
+
+                let y = match liczba_y.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba Y w find"),
+
+                };
+
+                if punkty.is_empty() {
+                    println!("0");
+                } 
+                else {
+                    let najblizszy = kd_drzewo::nn_wersja_naiwna(&punkty, x, y);
+                    println!("{} {}", najblizszy.x, najblizszy.y);
+                }
 
             }
 
