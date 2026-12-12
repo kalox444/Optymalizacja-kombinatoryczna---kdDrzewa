@@ -175,55 +175,57 @@ fn main(){
 
             "RANGE" => {
 
-                let liczba_x1 = match kawalki.next(){
+                let liczba_a1 = match kawalki.next(){
                     Some(tekst) => tekst,
                     None => panic!("brak X w find"),
                 };
 
-                let x = match liczba_x1.parse::<i64>(){
+                let a1 = match liczba_a1.parse::<i64>(){
                     Ok(liczba) => liczba,
                     Err(_) => panic!("bledna liczba X w find"),
 
                 };
 
-                let liczba_y1 = match kawalki.next(){
+                let liczba_b1 = match kawalki.next(){
                     Some(tekst) => tekst,
                     None => panic!("brak Y w find"),
                 };
 
-                let y = match liczba_y1.parse::<i64>(){
+                let b1 = match liczba_b1.parse::<i64>(){
                     Ok(liczba) => liczba,
                     Err(_) => panic!("bledna liczba Y w find"),
 
                 };
 
 
-                let liczba_x2 = match kawalki.next(){
+                let liczba_a2 = match kawalki.next(){
                     Some(tekst) => tekst,
                     None => panic!("brak X w find"),
                 };
-                let x2 = match liczba_x2.parse::<i64>(){
+                let a2 = match liczba_a2.parse::<i64>(){
                     Ok(liczba) => liczba,
                     Err(_) => panic!("bledna liczba X w find"),
 
                 };
 
-                let liczba_y2 = match kawalki.next(){
+                let liczba_b2 = match kawalki.next(){
                     Some(tekst) => tekst,
                     None => panic!("brak Y w find"),
                 };
 
-                let y2 = match liczba_y2.parse::<i64>(){
+                let b2 = match liczba_b2.parse::<i64>(){
                     Ok(liczba) => liczba,
                     Err(_) => panic!("bledna liczba Y w find"),
 
                 };
 
 
-                let wynik = kd_drzewo::range_wersja_naiwna(&punkty, x, x2, y, y2);
+                let wynik = kd_drzewo::range_wersja_naiwna(&punkty, a1, b1, a2, b2);
 
-                for w in wynik{
-                    println!("Punkty w prostokacie o bokach ({},{}) ({}, {}) to ({},{})",x, x2, y, y2, w.x, w.y) 
+                println!("{}", wynik.len());
+
+                for w in wynik {
+                    println!("{} {}", w.x, w.y);
                 }
                 // jezeli brak to piszemy ze 0 pkt
 
@@ -263,7 +265,7 @@ fn main(){
                 };
 
                 if punkty.is_empty() {
-                    println!("0");
+                    println!("EMPTY");
                 } 
                 else {
                     let najblizszy = kd_drzewo::nn_wersja_naiwna(&punkty, x, y);

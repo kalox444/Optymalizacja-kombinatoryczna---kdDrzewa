@@ -15,13 +15,14 @@ pub fn find_wersja_naiwna(punkty: &Vec<Punkt>, x:i64, y:i64) -> bool{
 }
 
 
-pub fn range_wersja_naiwna(punkty: &Vec<Punkt>, a1: i64, a2: i64, b1: i64, b2: i64) -> Vec<Punkt>{
+pub fn range_wersja_naiwna(punkty: &Vec<Punkt>, a1: i64, b1: i64, a2: i64, b2: i64) -> Vec<Punkt>{
     let mut wynik = Vec::new();
     for p in punkty{
-        if p.x >= a1 && p.x <= a2 && p.y >= b1 && p.y <= b2{ 
+        if p.x >= a1 && p.x <= b1 && p.y >= a2 && p.y <= b2{ 
             wynik.push(Punkt{x:p.x, y:p.y});
         }
     }
+    wynik.sort_by_key(|p| (p.x, p.y));
     return wynik;
 }
 
