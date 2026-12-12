@@ -46,7 +46,8 @@ fn main(){
 
     let mut punkty: Vec<kd_drzewo::Punkt> = Vec::new();
 
-    
+    println!("Podaj wspolrzedne X Y punktu");
+
 
     for _ in 0..ilosc_punktow {
 
@@ -85,7 +86,7 @@ fn main(){
 
 
 
-    
+    println!("podaj ilosc komend");
 
     let mut tekst_z_terminala = String::new();
 
@@ -111,6 +112,9 @@ fn main(){
 
 
 
+    println!("Komendy to FIND, RANEGE, NN");
+
+
     // wczytujemy polecenia
 
     for _ in 0..ilosc_polecen {
@@ -127,6 +131,115 @@ fn main(){
             Some(tekst) => tekst,
             None => panic!("Pusta linia nie ma komendy"),
         };
+
+
+        match komenda {
+            "FIND" => {
+                let liczba_x = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak X w find"),
+                };
+
+                let x = match liczba_x.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba X w find"),
+
+                };
+
+
+
+
+
+                let liczba_y = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak Y w find"),
+                };
+
+                let y = match liczba_y.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba Y w find"),
+
+                };
+
+
+                if kd_drzewo::find_wersja_naiwna(&punkty, x, y){
+                    println!("YES")
+
+                }
+                else{
+                    println!("NO")
+                }
+            }
+
+
+
+            "RANGE" => {
+
+                let liczba_x1 = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak X w find"),
+                };
+
+                let x = match liczba_x1.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba X w find"),
+
+                };
+
+                let liczba_y1 = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak Y w find"),
+                };
+
+                let y = match liczba_y1.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba Y w find"),
+
+                };
+
+
+                let liczba_x2 = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak X w find"),
+                };
+                let x2 = match liczba_x2.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba X w find"),
+
+                };
+
+                let liczba_y2 = match kawalki.next(){
+                    Some(tekst) => tekst,
+                    None => panic!("brak Y w find"),
+                };
+
+                let y2 = match liczba_y2.parse::<i64>(){
+                    Ok(liczba) => liczba,
+                    Err(_) => panic!("bledna liczba Y w find"),
+
+                };
+
+
+                let wynik = kd_drzewo::range_wersja_naiwna(&punkty, x, x2, y, y2);
+
+                for w in wynik{
+                    println!("Punkty w prostokacie o bokach ({},{}) ({}, {}) to ({},{})",x, x2, y, y2, w.x, w.y) 
+                }
+                // jezeli brak to piszemy ze 0 pkt
+
+
+
+
+
+
+            }
+
+            "NN" =>{
+
+            }
+
+            _ => panic!("Nieznana komenda {}", komenda)
+        }
 
     }
 
