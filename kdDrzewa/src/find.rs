@@ -1,5 +1,4 @@
-mod kd_drzewo;
-
+use crate::kd_drzewo::{Punkt, Wezel};
 
 pub fn find(korzen_poczatek: &Option<Box<Wezel>>, szukany_pkt:Punkt) -> bool{
     let mut korzen = korzen_poczatek;
